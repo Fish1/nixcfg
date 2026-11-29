@@ -67,6 +67,7 @@
         pkgs.unzip
         pkgs.lm_sensors
         pkgs.microfetch
+        pkgs.kdePackages.kcalc
 
         # passwords
         pkgs.nordvpn
@@ -78,19 +79,8 @@
         pkgs.tree-sitter
         pkgs.nixfmt
         pkgs.nixfmt-tree
-
-        # ai
-        pkgs.llama-cpp-rocm
-        (pkgs.stable-diffusion-cpp-rocm.overrideAttrs (oldAttrs: {
-          version = "master-1104-5dcfa79";
-          src = pkgs.fetchFromGitHub {
-            owner = "leejet";
-            repo = "stable-diffusion.cpp";
-            rev = "master-1104-5dcfa79";
-            hash = "sha256-8kHsl8tL+2VVApOC2Gs/zMVpInYUbAnnXhq/C+jSAWo=";
-            fetchSubmodules = true;
-          };
-        }))
+        pkgs.glib
+        pkgs.gvfs
 
         # games
         pkgs.prismlauncher

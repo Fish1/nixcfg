@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   programs.nixvim = {
     enable = true;
@@ -39,62 +39,10 @@
         key = "<Leader>e";
       }
       {
-        action = "<cmd>lua require('opencode').ask('@this: ', { submit = true })<CR>";
-        key = "<Leader>oal";
-        mode = [
-          "n"
-          "x"
-        ];
-      }
-      {
-        action = "<cmd>lua require('opencode').ask('@buffer: ', { submit = true })<CR>";
-        key = "<Leader>oab";
-        mode = [
-          "n"
-          "x"
-        ];
-      }
-      {
-        action = "<cmd>lua require('opencode').select()<CR>";
-        key = "<Leader>oc";
-        mode = [
-          "n"
-          "t"
-        ];
-      }
-      {
-        action = "<cmd>lua require('opencode').command('session.half.page.up')<CR>";
-        key = "<Leader>ok";
-        mode = [
-          "n"
-        ];
-      }
-      {
-        action = "<cmd>lua require('opencode').command('session.half.page.down')<CR>";
-        key = "<Leader>oj";
-        mode = [
-          "n"
-        ];
+        action = "<cmd>lua Snacks.picker.keymaps()<CR>";
+        key = "<leader>sk";
       }
     ];
-
-    extraPlugins = [
-      pkgs.vimPlugins.carderne-pi-nvim
-      (pkgs.vimUtils.buildVimPlugin {
-        name = "love2d";
-        src = pkgs.fetchFromGitHub {
-          owner = "S1M0N38";
-          repo = "love2d.nvim";
-          rev = "25715394680590f56aab90390d430cab0dc46808";
-          hash = "sha256-K1ZVmo5U2b2spjJTyLDYeXij0XIUjSYfAA5/W67PYu0=";
-        };
-      })
-    ];
-
-    extraConfigLuaPost = ''
-            require('love2d').setup({})
-      			require("pi-nvim").setup({})
-    '';
 
     plugins = {
       lualine.enable = true;
@@ -112,25 +60,9 @@
         settings = {
           input.enabled = true;
           picker.enabled = true;
-        };
-      };
-
-      /*
-        			sidekick = {
-        				enable = true;
-        				package = nixpkgs-unfree.legacyPackages.${"x86_64-linux"}.vimPlugins.sidekick-nvim;
-        				settings = {
-        					opts = {
-        						nes.enabled = false;
-        					};
-        				};
-        			};
-      */
-
-      opencode = {
-        enable = true;
-        settings = {
-          auto_reload = true;
+          bigfile.enabled = true;
+          toggle.enabled = true;
+          notifier.enabled = true;
         };
       };
 
@@ -202,15 +134,15 @@
           };
         };
 
-        keymaps.lspBuf = {
-          K = "hover";
-          gD = "references";
-          gd = "definition";
-          gi = "implementation";
-          # this is for goto next tab
-          # gt = "type_definition";
-          gr = "rename";
-        };
+        # keymaps.lspBuf = {
+        # K = "hover";
+        # gD = "references";
+        # gd = "definition";
+        # gi = "implementation";
+        # this is for goto next tab
+        # gt = "type_definition";
+        # gr = "rename"; grn is to rename
+        # };
       };
 
       cmp = {
