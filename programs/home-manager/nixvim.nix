@@ -54,6 +54,7 @@
       hex.enable = true;
       telescope.enable = true;
       precognition.enable = true;
+      neo-tree.enable = true;
 
       snacks = {
         enable = true;
@@ -64,10 +65,6 @@
           toggle.enabled = true;
           notifier.enabled = true;
         };
-      };
-
-      neo-tree = {
-        enable = true;
       };
 
       treesitter = {
@@ -89,20 +86,15 @@
               							require("lsp-format").on_attach(client, bufnr)
               						'';
           };
-          gdscript.enable = true;
-          gdscript.package = null;
-          gdscript.packageFallback = true;
-          csharp_ls.enable = true;
-          ols.enable = true;
           clangd.enable = true;
           ts_ls.enable = true;
           eslint.enable = true;
           tailwindcss.enable = true;
-          lean3ls.enable = true;
+          glslls.enable = true;
+          lua_ls.enable = true;
           zls = {
             enable = true;
             packageFallback = true;
-            # package = nixpkgs-ddogfoodd.legacyPackages.${"x86_64-linux"}.zls;
           };
           rust_analyzer = {
             enable = true;
@@ -128,9 +120,6 @@
             onAttach.function = ''
               							require("lsp-format").on_attach(client, bufnr)
               						'';
-          };
-          lua_ls = {
-            enable = true;
           };
         };
 

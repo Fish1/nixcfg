@@ -30,6 +30,7 @@
         ../../programs/home-manager/direnv.nix
         ../../programs/home-manager/tmux.nix
         ../../programs/home-manager/btop.nix
+        ../../programs/home-manager/nh.nix
 
         # notes
         ../../programs/home-manager/obsidian.nix
@@ -54,7 +55,7 @@
 
         # internet
         ../../programs/home-manager/zen.nix
-        ../../programs/home-manager/discord.nix
+        # ../../programs/home-manager/discord.nix
         ../../programs/home-manager/chrome.nix
       ];
 
@@ -66,6 +67,7 @@
         pkgs.inxi
         pkgs.unzip
         pkgs.lm_sensors
+        pkgs.openssl
         pkgs.microfetch
         pkgs.kdePackages.kcalc
 
@@ -89,6 +91,7 @@
         pkgs.inkscape
         pkgs.gimp3
         pkgs.blender
+        pkgs.imagemagick
 
         # video
         pkgs.kdePackages.kdenlive
