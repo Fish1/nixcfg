@@ -17,6 +17,9 @@
     users.jacob = { pkgs, nixvim, ... }: {
 
       nixpkgs.config.allowUnfree = true;
+      nixpkgs.config.permittedInsecurePackages = [
+        "rider-2026.2.4"
+      ];
 
       imports = [
         nixvim.homeModules.nixvim
@@ -55,7 +58,7 @@
 
         # internet
         ../../programs/home-manager/zen.nix
-        # ../../programs/home-manager/discord.nix
+        ../../programs/home-manager/discord.nix
         ../../programs/home-manager/chrome.nix
       ];
 
@@ -69,6 +72,8 @@
         pkgs.lm_sensors
         pkgs.openssl
         pkgs.microfetch
+        pkgs.bubblewrap
+        pkgs.umu-launcher
         pkgs.kdePackages.kcalc
 
         # passwords
@@ -83,6 +88,8 @@
         pkgs.nixfmt-tree
         pkgs.glib
         pkgs.gvfs
+        pkgs.ilspycmd
+        pkgs.roslyn-ls
 
         # games
         pkgs.prismlauncher

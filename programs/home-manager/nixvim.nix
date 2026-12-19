@@ -121,6 +121,9 @@
               							require("lsp-format").on_attach(client, bufnr)
               						'';
           };
+          roslyn_ls = {
+            enable = true;
+          };
         };
 
         # keymaps.lspBuf = {
