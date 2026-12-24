@@ -75,6 +75,7 @@
         pkgs.bubblewrap
         pkgs.umu-launcher
         pkgs.kdePackages.kcalc
+        pkgs.qbittorrent
 
         # passwords
         pkgs.nordvpn
