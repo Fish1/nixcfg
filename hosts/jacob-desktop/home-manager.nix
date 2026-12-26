@@ -55,6 +55,7 @@
 
         # games
         ../../programs/home-manager/mangohud.nix
+        ../../programs/home-manager/retroarch.nix
 
         # internet
         ../../programs/home-manager/zen.nix
