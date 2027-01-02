@@ -17,9 +17,6 @@
     users.jacob = { pkgs, nixvim, ... }: {
 
       nixpkgs.config.allowUnfree = true;
-      nixpkgs.config.permittedInsecurePackages = [
-        "rider-2026.2.4"
-      ];
 
       imports = [
         nixvim.homeModules.nixvim
@@ -50,8 +47,8 @@
         ../../programs/home-manager/git.nix
         ../../programs/home-manager/lazygit.nix
         ../../programs/home-manager/lazydocker.nix
-        ../../programs/home-manager/antigravity-cli.nix
-        ../../programs/home-manager/opencode.nix
+        # ../../programs/home-manager/antigravity-cli.nix
+        # ../../programs/home-manager/opencode.nix
 
         # games
         ../../programs/home-manager/mangohud.nix
@@ -73,10 +70,8 @@
         pkgs.lm_sensors
         pkgs.openssl
         pkgs.microfetch
-        pkgs.bubblewrap
-        pkgs.umu-launcher
         pkgs.kdePackages.kcalc
-        pkgs.qbittorrent
+        pkgs.mpv
 
         # passwords
         pkgs.nordvpn
@@ -101,8 +96,7 @@
         pkgs.gimp3
         pkgs.blender
         pkgs.imagemagick
-
-        # video
+        pkgs.krita
         pkgs.kdePackages.kdenlive
       ];
 
